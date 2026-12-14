@@ -68,6 +68,13 @@ Route::get('/eventos/tipo/{tipo}', [EventoController::class, 'porTipo'])
 
 Route::fallback(function () {
     return response() ->view('errors.404', [], 404);
-}
+});
 
-);
+// Criar enventos
+Route::get('/eventos/criar', [EventoController::class, 'create'])
+    ->name('eventos.create');
+
+Route::post('/eventos', [EventoController::class, 'store'])
+    ->name('eventos.store');
+
+
