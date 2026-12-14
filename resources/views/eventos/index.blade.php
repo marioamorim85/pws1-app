@@ -3,7 +3,8 @@
 @section('titulo', 'Eventos')
 
 @section('conteudo')
-    <p><a href="/" role="button" class="botao">Voltar ao início</a></p>
+    <p><a href="{{ route('eventos.create') }}" role="button" class="botao">Criar evento</a></p>
+    <p><a href="{{ route('eventos.index') }}" role="button" class="botao">Voltar ao início</a></p>
     <h1>Evento @if ($tipo) - {{ ucfirst($tipo) }} @endif</h1>
     
     <hr>

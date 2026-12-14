@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Evento;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 // use Illuminate\Support\Facades\DB;
@@ -102,9 +103,22 @@ class EventoController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        dd($request->all());
+        // dd($request->all());
+        $dados = $request->validate([
+            'titulo' => ['required', 'string', 'max:150'],
+            'tipo_id' => ['required', 'exists:tipos,id'],
+            'data' => ['required', 'date', 'after_or_equal:today'],
+            'local' => ['required', 'string', 'max:100'],
+            'vagas' => ['required', 'integer', 'min:1', 'max:500'],
+            'descricao' => ['nullable', 'string', 'max:2000']
+        ]);
+
+        $evento = Evento::create($dados);
+
+        return redirect()->route('eventos.show', $evento)
+            ->with('sucesso', 'Evento criado.');
     }
 
     /**
